@@ -6,7 +6,8 @@ import { FaFacebook, FaGithub, FaYoutube } from "react-icons/fa";
 const Footer = () => {
     const [email, setEmail] = useState('')
 
-    const handleClick=()=>{
+    const handleClick=(e)=>{
+        e.preventDefault()
         if(!email){
             alert("require email!")
         }
@@ -30,30 +31,30 @@ const Footer = () => {
 
     // }
   return (
-    <footer className=" dark:text-white text-black py-8" id="footer">
+    <footer className="text-[color:var(--ink)] py-12" id="footer">
       <div className="container mx-auto px-8 md:px-16 lg:px-24">
-        <div className="flex flex-col md:flex-row md:space-x-12 items-center mb-4">
-          <div className="flex-1 mb-4 md:mb-0">
-            <h3 className="text-2xl font-bold mb-2 text-blue-500">MHK</h3>
-            <p className="dark:text-gray-400 text-black">
-              Web Developer based in the Myanmar, specializing in web and
+        <div className="flex flex-col md:flex-row md:space-x-12 items-center mb-8 panel rounded-[22px] p-8">
+          <div className="flex-1 mb-6 md:mb-0">
+            <h3 className="text-2xl font-bold mb-2 mono text-[color:var(--accent)]">MHK</h3>
+            <p className="text-[color:var(--muted)]">
+              Web developer based in Myanmar, specializing in web and
               software development.
             </p>
           </div>
           <div className="flex-1 w-full">
-            <form className="flex items-center justify-center">
+            <form className="flex items-center justify-center" onSubmit={handleClick}>
               <input
                 type="email"
                 value={email} required
                 onChange={(e)=> setEmail(e.target.value)}
                 placeholder="Your email"
-                className="w-full p-2 rounded-l-lg dark:bg-gray-800 bg-white border dark:border-gray-600 border-white 
-                focus:outline-none focus:border-green-400"
+                className="w-full p-3 rounded-l-2xl bg-[#0d111a] border border-[color:var(--card-border)] 
+                focus:outline-none focus:border-[color:var(--accent)]"
               />
               <button
-                onClick={handleClick}
-                className="bg-gradient-to-r from-green-400 to-blue-500 text-white px-4 
-                py-2 rounded-r-lg hover:cursor-pointer hover:opacity-85"
+                type="submit"
+                className="bg-[color:var(--accent)] text-[#0b0f14] font-semibold px-4 
+                py-3 rounded-r-2xl hover:cursor-pointer hover:opacity-85"
               >
                 Subscribe
               </button>
@@ -65,28 +66,28 @@ const Footer = () => {
           className="border-t border-gray-600 pt-4 flex flex-col md:flex-row 
           justify-between items-center"
         >
-          <p className="dark:text-gray-400 text-black">
+          <p className="text-[color:var(--muted)]">
             &copy; {new Date().getFullYear()} MHK. All rights reserved.
           </p>
           <div className="flex space-x-4 my-4 md:my-0">
-            <a href="https://www.facebook.com/share/16ZSHB6bvd/" className="dark:text-gray-400 text-black dark:hover:text-white hover:opacity-50">
+            <a href="https://www.facebook.com/share/16ZSHB6bvd/" className="text-[color:var(--muted)] hover:text-[color:var(--ink)]">
               <FaFacebook />
             </a>
             {/* <a href="#" className="text-gray-400 hover:text-white">
               <FaTwitter />
             </a> */}
-            <a href="https://www.youtube.com/feed/you" className="dark:text-gray-400 text-black dark:hover:text-white hover:opacity-50">
+            <a href="https://www.youtube.com/feed/you" className="text-[color:var(--muted)] hover:text-[color:var(--ink)]">
               <FaYoutube />
             </a>
-            <a href="https://github.com/myohtetkyaw800900-ux" className="dark:text-gray-400 text-black dark:hover:text-white hover:opacity-50">
+            <a href="https://github.com/myohtetkyaw800900-ux" className="text-[color:var(--muted)] hover:text-[color:var(--ink)]">
               <FaGithub />
             </a>
           </div>
           <div className="flex space-x-4">
-            <a href="#" className="dark:text-gray-400 text-black dark:hover:text-white hover:opacity-75">
+            <a href="#" className="text-[color:var(--muted)] hover:text-[color:var(--ink)]">
               Privacy
             </a>
-            <a href="#" className="dark:text-gray-400 text-black dark:hover:text-white hover:opacity-75">
+            <a href="#" className="text-[color:var(--muted)] hover:text-[color:var(--ink)]">
               Terms of Service
             </a>
           </div>

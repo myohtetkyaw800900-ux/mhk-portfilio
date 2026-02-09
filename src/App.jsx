@@ -18,7 +18,7 @@ const App = () => {
   },[])
 
   return (
-    <div className='dark:bg-[#181922] bg-[#EDF1F7]'>
+    <div className='min-h-screen text-[color:var(--ink)]'>
       <Navbar/>
       <Home/>
       <About/>

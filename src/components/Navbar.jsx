@@ -1,24 +1,7 @@
-import React, { useState , useEffect } from 'react'
-import { MdDarkMode } from "react-icons/md";
-import { MdLightMode } from "react-icons/md";
+import React from 'react'
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
-      const [darkMode , setDarkMode] = useState(()=>{
-        return localStorage.getItem('theme') === 'dark';
-    });
-
-    useEffect(() => {
-    const root = window.document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-    }, [darkMode]);
-
     const nav = [
       {
         name: "Home",
@@ -44,10 +27,12 @@ const Navbar = () => {
 
 
   return (
-    <nav className=' dark:text-white text-black px-8 md:px-16 lg:px-24 italic'>
-        <div className='container py-2 flex  justify-center md:justify-between items-center'>
-            <div className='text-2xl font-bold hidden md:inline text-blue-500'>MHK</div>
-            <div className='space-x-6 lg:ms-36'>
+    <nav className='sticky top-4 z-50 px-6 md:px-12 lg:px-20'>
+        <div className='container mx-auto panel rounded-full py-3 px-6 flex justify-between items-center'>
+            <div className='text-xl font-bold tracking-[0.3em] mono text-[color:var(--accent)]'>
+              MHK
+            </div>
+            <div className='hidden md:flex space-x-10 text-[0.7rem] uppercase tracking-[0.35em] text-[color:var(--muted)]'>
                 {/* <a href="#home" className='hover:text-gray-400'>Home</a>
                 <a href="#about" className='hover:text-gray-400'>About</a>
                 <a href="#service" className='hover:text-gray-400'>Services</a>
@@ -56,29 +41,22 @@ const Navbar = () => {
 
                 {nav.map((item, index) =>
                   item.path.startsWith("#") ? (
-                    <a key={index} href={item.path} className='hover:text-gray-400'>
+                    <a key={index} href={item.path} className='hover:text-[color:var(--accent)] transition-colors'>
                       {item.name}
                     </a>
                   ) : (
-                    <Link key={index} to={item.path} className='hover:text-gray-400'>
+                    <Link key={index} to={item.path} className='hover:text-[color:var(--accent)] transition-colors'>
                       {item.name}
                     </Link>
                   )
                 )}
 
             </div>
-            <div className='flex gap-3'>
-                <button onClick={()=>setDarkMode(!darkMode)} className='text-white box-border p-1.5 md:inline justify-end'>
-                {
-                    darkMode  ? <MdLightMode size={20} className='dark:text-white text-black'/> : <MdDarkMode size={20} className='text-black dark:text-white'/>
-                }
-                </button>
-                <button className='bg-gradient-to-r from-green-400 to-blue-500 text-white hidden md:inline
-                transform transition-transform duration-300 hover:scale-105 px-4 py-2 rounded-full'>
-                <a href="#footer">
-                  Connect With Me
-                  </a>
-                </button>
+            <div className='flex items-center gap-3'>
+                <a href="#footer" className='hidden md:inline-block bg-[color:var(--accent)] text-[#0b0f14]
+                transform transition-transform duration-300 hover:scale-105 px-5 py-2 rounded-full font-semibold'>
+                  Connect
+                </a>
             </div>
         </div>
     </nav>
